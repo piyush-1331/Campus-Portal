@@ -150,7 +150,7 @@ flowchart LR
 
 ### Prerequisites
 
-- **Node.js 18 or newer**
+- **Node.js 22 or newer** (Vite 7 requires Node.js 20.19+ or 22.12+)
 - **npm** (included with Node.js)
 
 ### Run locally
