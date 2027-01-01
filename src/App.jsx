@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import {
   Search, Plus, User, MapPin, Tag, Box,
   CheckCircle, Shield, LogOut, Phone,
@@ -348,23 +348,16 @@ const ReportModal = ({ currentUser, onClose, onRefresh }) => {
 // --- MAIN APP COMPONENT ---
 
 function App() {
-  const [user, setUser] = useState(null);
-  const [items, setItems] = useState([]);
+  const [user, setUser] = useState(() => LocalDB.getSession());
+  const [items, setItems] = useState(() => LocalDB.getItems());
   const [showReportModal, setShowReportModal] = useState(false);
   const [selectedCustodyItem, setSelectedCustodyItem] = useState(null);
   const [selectedHandoverItem, setSelectedHandoverItem] = useState(null);
   const [filter, setFilter] = useState('all'); // all, lost, found
 
-  // Load session on mount
-  useEffect(() => {
-    const session = LocalDB.getSession();
-    if (session) setUser(session);
-    refreshItems();
-  }, []);
-
-  const refreshItems = () => {
+  const refreshItems = useCallback(() => {
     setItems(LocalDB.getItems());
-  };
+  }, []);
 
   const handleLogout = () => {
     LocalDB.clearSession();
